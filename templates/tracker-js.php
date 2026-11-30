@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) or die();
 
 $counter_id          = absint( $this->options["counter_id"] );
-$tracker_address     = ! empty( $this->options["tracker-address"] ) ? esc_url( $this->options["tracker-address"] ) : "https://mc.yandex.ru/metrika/watch.js";
+$tracker_address     = ! empty( $this->options["tracker-address"] ) ? esc_url_raw( $this->options["tracker-address"] ) : "https://mc.yandex.ru/metrika/watch.js";
 $ecommerce_container = apply_filters( 'yandex_metrica_ecommerce_container_name', $this->options['ecommerce_container_name'] );
 $noscript_img_base   = apply_filters( 'yandex_metrica_noscript_img_base', "https://mc.yandex.ru/watch/" );
 ?>
@@ -29,7 +29,7 @@ $noscript_img_base   = apply_filters( 'yandex_metrica_noscript_img_base', "https
             f = function () { n.parentNode.insertBefore(s, n); };
         s.type = "text/javascript";
         s.async = true;
-        s.src = "<?php echo esc_js( $tracker_address ); ?>";
+        s.src = <?php echo wp_json_encode( $tracker_address, JSON_UNESCAPED_SLASHES ); ?>;
 
         if (w.opera == "[object Opera]") {
             d.addEventListener("DOMContentLoaded", f, false);

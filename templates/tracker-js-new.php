@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) or die();
 
 $counter_id          = absint( $this->options["counter_id"] );
-$tracker_address     = ! empty( $this->options["tracker-address"] ) ? esc_url( $this->options["tracker-address"] ) : "https://mc.yandex.ru/metrika/tag.js";
+$tracker_address     = ! empty( $this->options["tracker-address"] ) ? esc_url_raw( $this->options["tracker-address"] ) : "https://mc.yandex.ru/metrika/tag.js";
 $ecommerce_container = apply_filters( 'yandex_metrica_ecommerce_container_name', $this->options['ecommerce_container_name'] );
 $noscript_img_base   = apply_filters( 'yandex_metrica_noscript_img_base', "https://mc.yandex.ru/watch/" );
 ?>
@@ -10,7 +10,7 @@ $noscript_img_base   = apply_filters( 'yandex_metrica_noscript_img_base', "https
 <script type="text/javascript" >
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-    (window, document, "script", "<?php echo esc_js( $tracker_address ); ?>", "ym");
+    (window, document, "script", <?php echo wp_json_encode( $tracker_address, JSON_UNESCAPED_SLASHES ); ?>, "ym");
 
     ym(<?php echo $counter_id;?>, "init", {
         id:<?php echo $counter_id;?>,

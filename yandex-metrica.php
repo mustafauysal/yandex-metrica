@@ -144,7 +144,7 @@ class WP_Yandex_Metrica extends WP_Stack_Plugin {
 		echo '<li>' . __( 'Did you save options? You need to save options at least once after account confirmation.', 'yandex-metrica' ) . '</li>';
 		echo '<li>' . __( 'Are you sure you selected the correct counter? Please confirm.', 'yandex-metrica' ) . '</li>';
 		echo '<li>' . __( 'Did you change your Yandex password? If changed, you need to re-authorize this plugin.', 'yandex-metrica' ) . '</li>';
-		echo '<li>' . __( 'Temporary, connectivity problem!', 'yandex-metrica' ) . '</li><ol>';
+		echo '<li>' . __( 'Temporary, connectivity problem!', 'yandex-metrica' ) . '</li></ol>';
 	}
 
 

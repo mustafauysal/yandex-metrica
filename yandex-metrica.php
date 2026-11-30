@@ -310,6 +310,11 @@ class WP_Yandex_Metrica extends WP_Stack_Plugin {
 			return;
 		}
 
+		// Up to date: nothing to do, so don't touch the lock transient on every request.
+		if ( ! version_compare( get_option( YandexMetrica\Constants\DB_VERSION_OPTION ), YandexMetrica\Constants\DB_VERSION, '<' ) ) {
+			return;
+		}
+
 		// Check if we are not already running
 		if ( 'yes' === get_transient( 'yandex_metrica_installing' ) ) {
 			return;

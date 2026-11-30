@@ -3,7 +3,7 @@ Contributors: m_uysl
 Tags: yandex, metrica, metrika, stats, analytics
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 2.0.3
+Stable tag: 2.1
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -79,6 +79,15 @@ Yandex Metrica plugin uses wp_head hook for the adds necessary tracking code. Pl
 3. Settings page.
 
 == Changelog ==
+
+= 2.1 (Nov 30, 2026) =
+  - Fix "Hash tracking" having no effect with the new counter code
+  - Fix custom tracker addresses with a query string (regression in 2.0.3)
+  - Fix authorization when a custom app is set with the `yandex_metrica_app_id` filter
+  - Stop writing to the database on every page load
+  - Fix the "translation loading triggered too early" notice on translated sites (props @LoranRendel)
+  - Improve escaping and fix Plugin Check errors
+  - Bump tested WordPress version to 7.2
 
 = 2.0.3 (Apr 22, 2026) =
   - Harden dashboard widget AJAX access checks

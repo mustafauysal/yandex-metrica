@@ -18,6 +18,7 @@ $noscript_img_base   = apply_filters( 'yandex_metrica_noscript_img_base', "https
         trackLinks:<?php echo $this->options["tracklinks"]?"true":"false";?>,
         accurateTrackBounce:<?php echo $this->options["accurate_track"]?"true":"false";?>,
         webvisor:<?php echo $this->options["webvisor"] ? "true" : "false";?>,
+        trackHash:<?php echo $this->options["track_hash"] ? "true" : "false";?>,
 	    <?php if($this->options['dispatch_ecommerce']):?>
         ecommerce: "<?php echo esc_js( $ecommerce_container );?>"
 	    <?php endif;?>

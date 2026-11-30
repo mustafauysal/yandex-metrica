@@ -112,7 +112,7 @@ class WP_Yandex_Metrica extends WP_Stack_Plugin {
 		global $wp_roles;
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'yandex-metrica' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'yandex-metrica' ) );
 		}
 		wp_enqueue_script( 'jquery' );
 		include( dirname( __FILE__ ) . '/templates/settings.php' );
@@ -139,12 +139,12 @@ class WP_Yandex_Metrica extends WP_Stack_Plugin {
 
 
 	public function temporary_dashboard_widget() {
-		echo '<p><b>' . __( 'Oh no! There is nothing to display. Here Are the Possible Causes', 'yandex-metrica' ) . '</b></p>';
-		echo '<ol><li>' . __( 'If selected a new counter (recently created), please give a few hours for verification. Please be patient.', 'yandex-metrica' ) . '</li>';
-		echo '<li>' . __( 'Did you save options? You need to save options at least once after account confirmation.', 'yandex-metrica' ) . '</li>';
-		echo '<li>' . __( 'Are you sure you selected the correct counter? Please confirm.', 'yandex-metrica' ) . '</li>';
-		echo '<li>' . __( 'Did you change your Yandex password? If changed, you need to re-authorize this plugin.', 'yandex-metrica' ) . '</li>';
-		echo '<li>' . __( 'Temporary, connectivity problem!', 'yandex-metrica' ) . '</li></ol>';
+		echo '<p><b>' . esc_html__( 'Oh no! There is nothing to display. Here Are the Possible Causes', 'yandex-metrica' ) . '</b></p>';
+		echo '<ol><li>' . esc_html__( 'If selected a new counter (recently created), please give a few hours for verification. Please be patient.', 'yandex-metrica' ) . '</li>';
+		echo '<li>' . esc_html__( 'Did you save options? You need to save options at least once after account confirmation.', 'yandex-metrica' ) . '</li>';
+		echo '<li>' . esc_html__( 'Are you sure you selected the correct counter? Please confirm.', 'yandex-metrica' ) . '</li>';
+		echo '<li>' . esc_html__( 'Did you change your Yandex password? If changed, you need to re-authorize this plugin.', 'yandex-metrica' ) . '</li>';
+		echo '<li>' . esc_html__( 'Temporary, connectivity problem!', 'yandex-metrica' ) . '</li></ol>';
 	}
 
 
@@ -207,16 +207,16 @@ class WP_Yandex_Metrica extends WP_Stack_Plugin {
 
 		switch ( $period ) {
 			case "monthly":
-				$this->start_date = date( 'Y-m-d', strtotime( "-1 month" ) );
-				$this->end_date   = date( 'Y-m-d' );
+				$this->start_date = gmdate( 'Y-m-d', strtotime( "-1 month" ) );
+				$this->end_date   = gmdate( 'Y-m-d' );
 				break;
 			case "weekly":
-				$this->start_date = date( 'Y-m-d', strtotime( "-6 days" ) );
-				$this->end_date   = date( 'Y-m-d' );
+				$this->start_date = gmdate( 'Y-m-d', strtotime( "-6 days" ) );
+				$this->end_date   = gmdate( 'Y-m-d' );
 				break;
 			case "daily":
-				$this->start_date = date( 'Y-m-d' );
-				$this->end_date   = date( 'Y-m-d' );
+				$this->start_date = gmdate( 'Y-m-d' );
+				$this->end_date   = gmdate( 'Y-m-d' );
 				break;
 		}
 

@@ -4,7 +4,7 @@
 	jQuery(document).ready(function ($) {
 		<?php if( ! is_array( $statical_data ) || empty( $statical_data ) ) { ?>
 		$('#metrica-graph').hide();
-		$('#metrica-graph-warning').html("<p><?php _e('Sorry, couldn\'t draw graph for selected period, please try different time period.','yandex-metrica');?></p>");
+		$('#metrica-graph-warning').html("<p><?php echo esc_js( __( 'Sorry, couldn\'t draw graph for selected period, please try different time period.', 'yandex-metrica' ) ); ?></p>");
 		<?php } else { ?>
 
 		window.chartColors = {
@@ -23,14 +23,14 @@
 				// use WordPress' date function date_i18n instead of the php's date. Because localization matters...
 				$date_format = ( $this->period != "monthly" ? 'D' : 'd M' );
 				foreach(  $statical_data as $date => $stats_item ){
-					echo "'" .date_i18n($date_format, strtotime( $date ) ). "',";
+					echo "'" . esc_js( date_i18n( $date_format, strtotime( $date ) ) ) . "',";
 				}
 				?>
 			],
 
 			datasets: [
 				{
-					label: "<?php echo __('Pageviews','yandex-metrica');?>",
+					label: "<?php echo esc_js( __( 'Pageviews', 'yandex-metrica' ) ); ?>",
 					backgroundColor: window.chartColors.blue,
 					borderColor: window.chartColors.blue,
 					fill: false,
@@ -41,7 +41,7 @@
 					]
 				},
 				{
-					label: "<?php echo __('Visits','yandex-metrica');?>",
+					label: "<?php echo esc_js( __( 'Visits', 'yandex-metrica' ) ); ?>",
 					backgroundColor: window.chartColors.orange,
 					borderColor: window.chartColors.orange,
 					fill: false,
@@ -52,7 +52,7 @@
 					]
 				},
 				{
-					label: "<?php echo __('Unique','yandex-metrica');?>",
+					label: "<?php echo esc_js( __( 'Unique', 'yandex-metrica' ) ); ?>",
 					backgroundColor: window.chartColors.green,
 					borderColor: window.chartColors.green,
 					fill: false,
@@ -68,13 +68,13 @@
 		var context = document.querySelector('#metrica-graph').getContext('2d');
 
 		new Chart(context, {
-			type: '<?php echo( $this->period == "daily" ? 'bar' : 'line' );?>',
+			type: '<?php echo esc_js( $this->period == "daily" ? 'bar' : 'line' ); ?>',
 			data   : data,
 			options: {
 				responsive: true,
 				title     : {
 					display: true,
-					text   : '<?php echo __( 'Metrica Traffic', 'yandex-metrica' );?>'
+					text   : '<?php echo esc_js( __( 'Metrica Traffic', 'yandex-metrica' ) ); ?>'
 				},
 				scales: {
 					yAxes: [{
@@ -106,7 +106,7 @@
 
 		<?php } ?>
 
-		$('#yandex_metrica_widget h3.hndle span').append('<span class="postbox-title-action"><a href="http://metrica.yandex.com" class="edit-box open-box"><?php _e('View Full Report', 'yandex-metrica');?></a></span>');
+		$('#yandex_metrica_widget h3.hndle span').append('<span class="postbox-title-action"><a href="http://metrica.yandex.com" class="edit-box open-box"><?php echo esc_js( __( 'View Full Report', 'yandex-metrica' ) ); ?></a></span>');
 
 		$(document).on("change", "#period", function () {
 			jQuery.ajax({
@@ -116,10 +116,10 @@
 				data : {
 					action     : 'metrica_actions',
 					period     : $(this).val(),
-					_ajax_nonce: '<?php echo wp_create_nonce("yandex-metrica-nonce");?>'
+					_ajax_nonce: '<?php echo esc_js( wp_create_nonce( "yandex-metrica-nonce" ) ); ?>'
 				},
 				beforeSend: function () {
-					jQuery("#metricaloading").html('<img src="<?php echo admin_url("images/wpspin_light.gif")?>" />').show();
+					jQuery("#metricaloading").html('<img src="<?php echo esc_url( admin_url( "images/wpspin_light.gif" ) ); ?>" />').show();
 				},
 				success: function (html) {
 					jQuery("#metricaloading").hide();

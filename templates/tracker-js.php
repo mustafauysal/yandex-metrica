@@ -11,7 +11,7 @@ $noscript_img_base   = apply_filters( 'yandex_metrica_noscript_img_base', "https
     (function (d, w, c) {
         (w[c] = w[c] || []).push(function() {
             try {
-                w.yaCounter<?php echo $counter_id;?> = new Ya.Metrika({id:<?php echo $counter_id;?>,
+                w.yaCounter<?php echo absint( $counter_id ); ?> = new Ya.Metrika({id:<?php echo absint( $counter_id ); ?>,
                     webvisor:<?php echo $this->options["webvisor"]?"true":"false";?>,
                     clickmap:<?php echo $this->options["clickmap"]?"true":"false";?>,
                     trackLinks:<?php echo $this->options["tracklinks"]?"true":"false";?>,

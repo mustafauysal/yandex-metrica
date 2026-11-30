@@ -105,7 +105,7 @@
     </table>
 
 
-    <div id="popular-posts" class="postbox <?php echo postbox_classes('popular-posts', 'dashboard');?>">
+    <div id="popular-posts" class="postbox <?php echo esc_attr( postbox_classes( 'popular-posts', 'dashboard' ) ); ?>">
         <div class="postbox-header">
             <h2 class="hndle not-sortable"><?php esc_html_e( 'Popular Pages', 'yandex-metrica' ); ?></h2>
             <div class="handle-actions hide-if-no-js">
@@ -117,13 +117,13 @@
 
 
         <div class="metrica-inside">
-            <ol class="metrica-popular-pages <?php echo postbox_classes('popular-posts', 'dashboard');?>">
+            <ol class="metrica-popular-pages <?php echo esc_attr( postbox_classes( 'popular-posts', 'dashboard' ) ); ?>">
 
                 <?php if ( ! empty( $popular_posts ) ): ?>
                     <?php foreach ( $popular_posts as $post ): ?>
                         <li>
                             <a href="<?php echo esc_url( $post["url"] ); ?>"><?php echo esc_url( $post["url"] ); ?></a> -
-                            <?php printf( esc_html( _n( '%d View', '%d Views', $post["pageviews"], 'yandex-metrica' ) ), absint( $post["pageviews"] ) ); ?>
+                            <?php /* translators: %d: number of page views */ printf( esc_html( _n( '%d View', '%d Views', $post["pageviews"], 'yandex-metrica' ) ), absint( $post["pageviews"] ) ); ?>
                         </li>
                     <?php endforeach; ?>
                 <?php else: ?>
@@ -135,7 +135,7 @@
     </div>
 
 
-    <div id="metrica-incoming" class="postbox <?php echo postbox_classes('metrica-incoming', 'dashboard');?>">
+    <div id="metrica-incoming" class="postbox <?php echo esc_attr( postbox_classes( 'metrica-incoming', 'dashboard' ) ); ?>">
         <div class="postbox-header">
             <h2 class="hndle not-sortable"><?php esc_html_e( 'Top Referrers', 'yandex-metrica' ); ?></h2>
             <div class="handle-actions hide-if-no-js">
@@ -146,13 +146,13 @@
         </div>
         
         <div class="metrica-inside">
-            <ol class="metrica-top-referrers <?php echo postbox_classes('metrica-incoming', 'dashboard');?>">
+            <ol class="metrica-top-referrers <?php echo esc_attr( postbox_classes( 'metrica-incoming', 'dashboard' ) ); ?>">
 
                 <?php if ( ! empty( $top_referrers ) ): ?>
                     <?php foreach ( $top_referrers as $referrer ): ?>
                         <li>
                             <a href="<?php echo esc_url( $referrer["url"] ); ?>"><?php echo esc_url( $referrer["url"] ); ?></a> -
-                            <?php printf( esc_html( _n( '%d Visit', '%d Visits', $referrer["visits"], 'yandex-metrica' ) ), absint( $referrer["visits"] ) ); ?>
+                            <?php /* translators: %d: number of visits */ printf( esc_html( _n( '%d Visit', '%d Visits', $referrer["visits"], 'yandex-metrica' ) ), absint( $referrer["visits"] ) ); ?>
                         </li>
                     <?php endforeach; ?>
                 <?php else: ?>
@@ -164,7 +164,7 @@
     </div>
 
 
-    <div id="top-searches" class="postbox <?php echo postbox_classes('top-searches', 'dashboard');?>">
+    <div id="top-searches" class="postbox <?php echo esc_attr( postbox_classes( 'top-searches', 'dashboard' ) ); ?>">
         <div class="postbox-header">
             <h2 class="hndle not-sortable"><?php esc_html_e( 'Search Terms', 'yandex-metrica' ); ?></h2>
             <div class="handle-actions hide-if-no-js">
@@ -175,13 +175,13 @@
         </div>
         
         <div class="metrica-inside">
-            <ol class="metrica-top-searches <?php echo postbox_classes('top-searches', 'dashboard');?>">
+            <ol class="metrica-top-searches <?php echo esc_attr( postbox_classes( 'top-searches', 'dashboard' ) ); ?>">
 
                 <?php if ( ! empty( $top_searches ) ) : ?>
                     <?php foreach ( $top_searches as $search_term ): ?>
                         <li>
                             <strong><?php echo esc_html( $search_term["name"] ); ?></strong> -
-                            <?php printf( esc_html( _n( '%d Visit', '%d Visits', $search_term["visits"], 'yandex-metrica' ) ), absint( $search_term["visits"] ) ); ?>
+                            <?php /* translators: %d: number of visits */ printf( esc_html( _n( '%d Visit', '%d Visits', $search_term["visits"], 'yandex-metrica' ) ), absint( $search_term["visits"] ) ); ?>
                         </li>
                     <?php endforeach ?>
                 <?php else: ?>

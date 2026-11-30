@@ -12,9 +12,9 @@ if ( ! empty( $_POST )  && ( ! current_user_can( 'manage_options' ) || empty( $_
 if ( isset( $_POST['yandex-metrica-authorize'] ) ) {
 	$auth_code = sanitize_text_field( $_POST['auth-code'] );
 	if ( $this->authorize( esc_attr( $auth_code ) ) ) {
-		echo '<div class="updated"><p>' . __( 'Successfully connected to Yandex Server', 'yandex-metrica' ) . '</p></div>';
+		echo '<div class="updated"><p>' . esc_html__( 'Successfully connected to Yandex Server', 'yandex-metrica' ) . '</p></div>';
 	} else {
-		echo '<div class="error"><p>' . __( 'Something went wrong. Please check your confirmation code!', 'yandex-metrica' ) . '</p></div>';
+		echo '<div class="error"><p>' . esc_html__( 'Something went wrong. Please check your confirmation code!', 'yandex-metrica' ) . '</p></div>';
 	}
 }
 
@@ -49,10 +49,10 @@ if ( isset( $_POST["yandex-metrica-save"] ) ) {
 
 
 	if ( is_numeric( $_POST["metrica-counter"] ) ) {
-		echo '<div class="updated"><p>' . __( 'Options Saved!', 'yandex-metrica' ) . '</p></div>';
+		echo '<div class="updated"><p>' . esc_html__( 'Options Saved!', 'yandex-metrica' ) . '</p></div>';
 	}
 	else {
-		echo '<div class="error fade"><p>' . __( "Please enter a valid counter code!", "yandex-metrica" ) . '</a></p></div>';
+		echo '<div class="error fade"><p>' . esc_html__( "Please enter a valid counter code!", "yandex-metrica" ) . '</a></p></div>';
 		$this->options["counter_id"] = null;
 	}
 
@@ -65,7 +65,7 @@ if ( isset( $_POST["reset"] ) ) {
 	$this->update_options( null );
 	$this->options = \YandexMetrica\Utils\get_settings(); // call default options
 
-	echo ' <div class="updated"><p>' . __( 'All options cleared!', 'yandex-metrica' ) . '</p></div>';
+	echo ' <div class="updated"><p>' . esc_html__( 'All options cleared!', 'yandex-metrica' ) . '</p></div>';
 }
 
 ?>
@@ -80,36 +80,36 @@ if ( isset( $_POST["reset"] ) ) {
 
 		<?php if ( ! $this->is_authorized() && $this->options["backward"] === false ) : ?>
 			<p><?php esc_html_e( 'You need sign in to Yandex and grant this plugin access to your Yandex Metrica account.', 'yandex-metrica' ); ?></p>
-			<p class="button" onclick="window.open('<?php printf('%sauthorize?response_type=code&client_id=%s&display=popup',__('https://oauth.yandex.com/','yandex-metrica'), rawurlencode( $this->get_app_id() ) ); ?>', 'activate','width=600, height=500, menubar=0, status=0, location=0, toolbar=0')">
+			<p class="button" onclick="window.open('<?php echo esc_js( sprintf( '%sauthorize?response_type=code&client_id=%s&display=popup', __( 'https://oauth.yandex.com/', 'yandex-metrica' ), rawurlencode( $this->get_app_id() ) ) ); ?>', 'activate','width=600, height=500, menubar=0, status=0, location=0, toolbar=0')">
 				<a style="text-decoration: none;" target="_blank" href="javascript:void(0);"><b><?php esc_html_e( 'Click here to getting confirmation code', 'yandex-metrica' ); ?></b></a>
 			</p>
 
 			<div id="metrica-settings">
-				<input type="text" name="auth-code" placeholder="<?php _e( 'Enter Confirmation code here', 'yandex-metrica' ); ?>" style="width: 300px;" />
+				<input type="text" name="auth-code" placeholder="<?php esc_attr_e( 'Enter Confirmation code here', 'yandex-metrica' ); ?>" style="width: 300px;" />
 				<?php submit_button( __( 'Save', 'yandex-metrica' ), 'primary', 'yandex-metrica-authorize', false ); ?>
 			</div>
 
 			<hr>
-			<p><?php _e( "If you don't want to use API, you can use basic mode.", "yandex-metrica" ); ?></p>
+			<p><?php esc_html_e( "If you don't want to use API, you can use basic mode.", "yandex-metrica" ); ?></p>
 			<?php submit_button( __( 'Basic Mode (Compatible with Backward)', 'yandex-metrica' ), 'button', 'backward', false ); ?>
 
 
 		<?php else: ?>
 			<?php if ( $this->options["backward"] === false ): ?>
 				<?php if ( ! is_null( self::$metrica_api->get_counters() ) ): ?>
-					<label for="metrica-counter"><?php _e( 'Counter:', 'yandex-metrica' ); ?></label>
+					<label for="metrica-counter"><?php esc_html_e( 'Counter:', 'yandex-metrica' ); ?></label>
 					<select name="metrica-counter" id="metrica-counter">
 						<?php foreach ( self::$metrica_api->get_counters() as $counter ): ?>
 							<option <?php if ( ! empty( $this->options["counter_id"] ) ) selected( $this->options["counter_id"], $counter['id'] ); ?> value="<?php echo esc_attr( $counter['id'] ); ?>"><?php echo esc_attr( $counter['site'] ); ?></option>
 						<?php endforeach; ?>
 					</select>
 				<?php else:
-					echo '<div class="error"><p>' . __( 'Temporary, getting connectivity problem.!', 'yandex-metrica' ) . '</p></div>';
+					echo '<div class="error"><p>' . esc_html__( 'Temporary, getting connectivity problem.!', 'yandex-metrica' ) . '</p></div>';
 				?>
 					<br />
 				<?php endif; ?>
 			<?php else: ?>
-				<input type="text" name="metrica-counter" <?php if ( isset( $this->options["counter_id"] ) ) echo 'value="' . esc_attr( $this->options["counter_id"] ) . '"'; ?> placeholder="<?php _e( 'Enter counter number', 'yandex-metrica' ); ?>" style="width:300px;" metrica-counter" />
+				<input type="text" name="metrica-counter" <?php if ( isset( $this->options["counter_id"] ) ) echo 'value="' . esc_attr( $this->options["counter_id"] ) . '"'; ?> placeholder="<?php esc_attr_e( 'Enter counter number', 'yandex-metrica' ); ?>" style="width:300px;" metrica-counter" />
         <?php endif; ?>
 
 			<h3><?php esc_html_e( 'Tracking Settings', 'yandex-metrica' ); ?></h3>
@@ -123,19 +123,19 @@ if ( isset( $_POST["reset"] ) ) {
 						<label><?php esc_html_e( 'Select tracking options', 'yandex-metrica' ); ?></label>
 					</th>
 					<td>
-						<label><input type="checkbox" <?php checked( $this->options['webvisor'] ); ?>     name="metrica_webvisor" value="1">  <?php _e( 'Webvisor', 'yandex-metrica' ) ?>
+						<label><input type="checkbox" <?php checked( $this->options['webvisor'] ); ?>     name="metrica_webvisor" value="1">  <?php esc_html_e( 'Webvisor', 'yandex-metrica' ) ?>
 						</label><br>
-						<label><input type="checkbox" <?php checked( $this->options['clickmap'] ); ?>     name="metrica_clickmap" value="1">  <?php _e( 'Track Clickmap', 'yandex-metrica' ); ?>
+						<label><input type="checkbox" <?php checked( $this->options['clickmap'] ); ?>     name="metrica_clickmap" value="1">  <?php esc_html_e( 'Track Clickmap', 'yandex-metrica' ); ?>
 						</label><br>
-						<label><input type="checkbox" <?php checked( $this->options['tracklinks'] ); ?>   name="metrica_tracklinks" value="1">  <?php _e( 'Track Links, social sharing, file requests...', 'yandex-metrica' ); ?>
+						<label><input type="checkbox" <?php checked( $this->options['tracklinks'] ); ?>   name="metrica_tracklinks" value="1">  <?php esc_html_e( 'Track Links, social sharing, file requests...', 'yandex-metrica' ); ?>
 						</label><br>
-						<label><input type="checkbox" <?php checked( $this->options['accurate_track'] ); ?>   name="metrica_accurate_track" value="1">  <?php _e( 'Accurate Track Bounce', 'yandex-metrica' ); ?>
+						<label><input type="checkbox" <?php checked( $this->options['accurate_track'] ); ?>   name="metrica_accurate_track" value="1">  <?php esc_html_e( 'Accurate Track Bounce', 'yandex-metrica' ); ?>
 						</label><br>
-						<label><input type="checkbox" <?php checked( $this->options['track_hash'] ); ?>   name="track_hash" value="1">  <?php _e( "Hash tracking in the browser's address bar", 'yandex-metrica' ); ?>
+						<label><input type="checkbox" <?php checked( $this->options['track_hash'] ); ?>   name="track_hash" value="1">  <?php esc_html_e( "Hash tracking in the browser's address bar", 'yandex-metrica' ); ?>
 						</label><br>
-                        <label><input type="checkbox" <?php checked( $this->options['new_yandex_code'] ); ?>   name="new_yandex_code" value="1">  <?php _e( "Use new counter code", 'yandex-metrica' ); ?>
+                        <label><input type="checkbox" <?php checked( $this->options['new_yandex_code'] ); ?>   name="new_yandex_code" value="1">  <?php esc_html_e( "Use new counter code", 'yandex-metrica' ); ?>
 						</label>(<a href="https://yandex.com/support/metrika/code/counter-initialize.html" target="_blank">?</a>)<br>
-						<label><input type="checkbox" <?php checked( $this->options['dispatch_ecommerce'] ); ?> id="dispatch_ecommerce"  name="dispatch_ecommerce" value="1">  <?php _e( "Dispatch ecommerce data to Metrica", 'yandex-metrica' ); ?>
+						<label><input type="checkbox" <?php checked( $this->options['dispatch_ecommerce'] ); ?> id="dispatch_ecommerce"  name="dispatch_ecommerce" value="1">  <?php esc_html_e( "Dispatch ecommerce data to Metrica", 'yandex-metrica' ); ?>
 						</label><br>
 					</td>
 				</tr>
@@ -146,7 +146,7 @@ if ( isset( $_POST["reset"] ) ) {
 					</th>
 					<td>
 						<input type="text" style="min-width: 300px;" name="ecommerce_container_name" value="<?php echo esc_attr( $this->options["ecommerce_container_name"] ); ?>">
-						<p class="setting-description"><?php _e( 'Data container name for the collecting data from', 'yandex-metrica' ); ?></p>
+						<p class="setting-description"><?php esc_html_e( 'Data container name for the collecting data from', 'yandex-metrica' ); ?></p>
 					</td>
 				</tr>
 
@@ -173,17 +173,17 @@ if ( isset( $_POST["reset"] ) ) {
 						if ( ! is_array( $untrack_roles ) ) $untrack_roles = array();
 
 						foreach ( $roles as $role => $name ): ?>
-							<input type="checkbox" <?php if ( in_array( $role, $untrack_roles ) ) echo "checked"; ?>  name="tracker_role[]" value="<?php echo esc_attr( $role ); ?>" /> <?php echo translate_user_role( $name ); ?>
+							<input type="checkbox" <?php if ( in_array( $role, $untrack_roles ) ) echo "checked"; ?>  name="tracker_role[]" value="<?php echo esc_attr( $role ); ?>" /> <?php echo esc_html( translate_user_role( $name ) ); ?>
 							<br />
 						<?php endforeach; ?>
 
-						<p class="setting-description"><?php _e( "If a user is logged into with one of these roles, they won't track by metrica.", 'yandex-metrica' ); ?></p>
+						<p class="setting-description"><?php esc_html_e( "If a user is logged into with one of these roles, they won't track by metrica.", 'yandex-metrica' ); ?></p>
 					</td>
 				</tr>
 				<?php if ( $this->options["backward"] === false ): ?>
 					<tr valign="top">
 						<th>
-							<label><?php _e( 'User roles to display dashboard widget', 'yandex-metrica' ); ?></label>
+							<label><?php esc_html_e( 'User roles to display dashboard widget', 'yandex-metrica' ); ?></label>
 						</th>
 						<td>
 							<?php
@@ -192,7 +192,7 @@ if ( isset( $_POST["reset"] ) ) {
 
 							foreach ( $roles as $role => $name ): ?>
 
-								<input type="checkbox" <?php if ( in_array( $role, $widget_roles ) ) echo "checked"; ?>  name="widget_access[]" value="<?php echo esc_attr( $role ); ?>" /> <?php echo translate_user_role( $name ); ?>
+								<input type="checkbox" <?php if ( in_array( $role, $widget_roles ) ) echo "checked"; ?>  name="widget_access[]" value="<?php echo esc_attr( $role ); ?>" /> <?php echo esc_html( translate_user_role( $name ) ); ?>
 								<br />
 
 							<?php endforeach; ?>
@@ -218,7 +218,7 @@ if ( isset( $_POST["reset"] ) ) {
 
 			<div class="save">
 				<?php submit_button( __( 'Save', 'yandex-metrica' ), 'primary', 'yandex-metrica-save', false ); ?>
-				<input type="submit" name="reset" value="<?php echo __( 'Reset', 'yandex-metrica' ); ?>" class="button-secondary" />
+				<input type="submit" name="reset" value="<?php esc_attr_e( 'Reset', 'yandex-metrica' ); ?>" class="button-secondary" />
 			</div>
 
 		<?php endif; ?>

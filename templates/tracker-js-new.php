@@ -12,8 +12,8 @@ $noscript_img_base   = apply_filters( 'yandex_metrica_noscript_img_base', "https
         m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
     (window, document, "script", <?php echo wp_json_encode( $tracker_address, JSON_UNESCAPED_SLASHES ); ?>, "ym");
 
-    ym(<?php echo $counter_id;?>, "init", {
-        id:<?php echo $counter_id;?>,
+    ym(<?php echo absint( $counter_id ); ?>, "init", {
+        id:<?php echo absint( $counter_id ); ?>,
         clickmap:<?php echo $this->options["clickmap"]?"true":"false";?>,
         trackLinks:<?php echo $this->options["tracklinks"]?"true":"false";?>,
         accurateTrackBounce:<?php echo $this->options["accurate_track"]?"true":"false";?>,

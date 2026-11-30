@@ -10,7 +10,7 @@ Requires at least: 5.0
 Text Domain: yandex-metrica
 Domain Path: /languages/
 Author URI: https://uysalmustafa.com
-License: GPLv2 (or later)
+License: GPLv2 or later
 */
 
 if ( ! defined( 'ABSPATH' ) ) {

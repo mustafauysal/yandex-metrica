@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 // Convenience methods
 if ( !class_exists( 'WP_Stack_Plugin' ) ) {
     class WP_Stack_Plugin {

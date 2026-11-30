@@ -7,6 +7,10 @@
 
 namespace YandexMetrica\Utils;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 use YandexMetrica\Encryption;
 
 /**

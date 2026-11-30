@@ -7,6 +7,10 @@
 
 namespace YandexMetrica\Constants;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 const DB_VERSION        = '2.0';
 const OPTION            = 'metrica_options';
 const DB_VERSION_OPTION = 'yandex_metrica_db_version';
